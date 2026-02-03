@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lavagem & Estética Automotiva</title>
+  <meta name="description" content="Lavagem e embelezamento estético de carros. Orçamento e agendamento rápido no WhatsApp." />
+  <style>
+    :root{
+      --bg:#0b0f14;
+      --card:#111826;
+      --text:#e8eef7;
+      --muted:#a8b3c7;
+      --brand:#25D366;
+      --line:rgba(255,255,255,.12);
+      --accent:rgba(37,211,102,.16);
+      --danger:#ffb3b3;
+      --ok:#cfe8d8;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: Arial, sans-serif;
+      background: radial-gradient(1100px 700px at 20% 0%, #172033 0%, var(--bg) 58%);
+      color:var(--text);
+      display:flex; justify-content:center;
+      padding:22px;
+    }
+    .wrap{width:100%; max-width:980px}
+    .hero{
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:18px;
+      background: linear-gradient(180deg, rgba(37,211,102,.10), rgba(17,24,38,.20));
+      box-shadow: 0 16px 60px rgba(0,0,0,.35);
+    }
+    .top{
+      display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+    }
+    .logo{
+      width:56px; height:56px; border-radius:14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      display:grid; place-items:center;
+      font-weight:800;
+      letter-spacing:.5px;
+    }
+    h1{margin:0; font-size:20px; line-height:1.2}
+    .sub{margin:6px 0 0; color:var(--muted); font-size:13px}
+    .pill{
+      margin-left:auto;
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px; border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      font-size:12px; color:var(--muted);
+      white-space:nowrap;
+    }
+    .grid{
+      display:grid; gap:12px; margin-top:14px;
+      grid-template-columns: 1fr;
+    }
+    @media(min-width:900px){
+      .grid{grid-template-columns: 1fr 1fr;}
+    }
+    .card{
+      background: rgba(17,24,38,.55);
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px;
+    }
+    .btn{
+      width:100%;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:12px 14px;
+      border-radius:14px;
+      cursor:pointer;
+      display:flex; justify-content:space-between; align-items:center;
+      font-size:14px;
+      text-decoration:none;
+      user-select:none;
+    }
+    .btn.primary{
+      background: var(--accent);
+      border-color: rgba(37,211,102,.45);
+    }
+    .btn:hover{filter:brightness(1.06)}
+    label{display:block; font-size:12px; color:var(--muted); margin:10px 0 6px}
+    input, select, textarea{
+      width:100%;
+      background: rgba(0,0,0,.25);
+      border:1px solid var(--line);
+      color:var(--text);
+      padding:12px 12px;
+      border-radius:12px;
+      outline:none;
+      font-family: inherit;
+    }
+    textarea{min-height:90px; resize:vertical}
+    .row{display:grid; gap:10px; grid-template-columns:1fr}
+    @media(min-width:520px){ .row{grid-template-columns: 1fr 1fr} }
+    .small{
+      margin-top:10px;
+      font-size:12px; color:var(--muted);
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .link{color:var(--muted); text-decoration:underline; cursor:pointer}
+    .products{display:grid; gap:10px}
+    .prod{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      border-radius:14px;
+      padding:12px;
+    }
+    .prod h3{margin:0 0 6px; font-size:14px}
+    .price{color:var(--ok); font-size:13px; margin:0 0 10px}
+    .muted{color:var(--muted); font-size:12px; margin:0}
+    .status-ok{color:var(--ok)}
+    .status-bad{color:var(--danger)}
+    .toast{
+      margin-top:10px;
+      font-size:12px;
+      color:var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="top">
+        <div class="logo" id="logo">LE</div>
+        <div>
+          <h1 id="bizName">Lavagem & Estética Automotiva</h1>
+          <p class="sub" id="bizDesc">Lavagem • Embelezamento • Agendamento rápido no WhatsApp</p>
+        </div>
+        <span class="pill" id="syncPill">📄 Sheets: <span id="syncStatus" class="status-bad">verificando…</span></span>
+      </div>
+
+      <div class="grid">
+        <!-- Catálogo -->
+        <div class="card">
+          <h2 style="margin:0 0 10px; font-size:15px;">Serviços (fictícios)</h2>
+          <div class="products">
+            <div class="prod">
+              <h3>Lavagem Completa</h3>
+              <p class="price">A partir de R$ 79</p>
+              <p class="muted">Lavagem externa + aspirar + acabamento básico.</p>
+              <button class="btn" type="button" data-pick="Lavagem Completa">Selecionar <span>➜</span></button>
+            </div>
+
+            <div class="prod">
+              <h3>Embelezamento Estético</h3>
+              <p class="price">A partir de R$ 149</p>
+              <p class="muted">Higienização leve + brilho/pretinho + detalhamento.</p>
+              <button class="btn" type="button" data-pick="Embelezamento Estético">Selecionar <span>➜</span></button>
+            </div>
+          </div>
+
+          <div class="small">
+            <span>🌐 Subdomínio sugerido: <b>auto.hbusiness-group.com.br</b></span>
+            <span class="link" id="btnCopyWpp">Copiar link do WhatsApp</span>
+          </div>
+          <div class="toast" id="copyToast"></div>
+        </div>
+
+        <!-- Form -->
+        <div class="card">
+          <h2 style="margin:0 0 10px; font-size:15px;">Pedir orçamento / agendar</h2>
+
+          <form id="leadForm">
+            <div class="row">
+              <div>
+                <label>Seu nome</label>
+                <input id="nome" required placeholder="Ex: Harley" />
+              </div>
+              <div>
+                <label>Telefone (opcional)</label>
+                <input id="telefone" placeholder="Ex: (92) 9xxxx-xxxx" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label>Serviço</label>
+                <select id="servico" required>
+                  <option value="" disabled selected>Selecione</option>
+                  <option>Lavagem Completa</option>
+                  <option>Embelezamento Estético</option>
+                </select>
+              </div>
+              <div>
+                <label>Veículo (opcional)</label>
+                <input id="veiculo" placeholder="Ex: Onix 2020 / Corolla" />
+              </div>
+            </div>
+
+            <div class="row">
+              <div>
+                <label>Data preferida (opcional)</label>
+                <input id="dataPreferida" type="date" />
+              </div>
+              <div>
+                <label>Horário (opcional)</label>
+                <input id="horaPreferida" placeholder="Ex: 14:30" />
+              </div>
+            </div>
+
+            <label>Observação (opcional)</label>
+            <textarea id="observacao" placeholder="Ex: carro muito sujo / quero mais brilho / tenho pressa"></textarea>
+
+            <button class="btn primary" type="submit" style="margin-top:12px;">
+              Enviar (WhatsApp + Sheets) <span>➜</span>
+            </button>
+
+            <div class="small">
+              <span id="lastSend">—</span>
+              <span class="link" id="btnTestSheets">Testar integração do Sheets</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <p class="sub" style="margin:12px 6px 0;">
+      Você pode vender isso como “Link de Vendas + Catálogo + Planilha de Leads”.
+    </p>
+  </div>
+
+  <script>
+    // ===== CONFIG =====
+    const CONFIG = {
+      businessName: "Lavagem & Estética Automotiva",
+      businessDesc: "Lavagem • Embelezamento • Agendamento rápido no WhatsApp",
+      logoText: "LE",
+
+      // WhatsApp (92) 99351-5959 -> internacional: 55 + 92 + 993515959
+      phoneIntl: "5592993515959",
+
+      // ✅ URL do Apps Script Web App (Google Sheets)
+      sheetsWebhookUrl: "https://script.google.com/macros/s/AKfycbwIfVdsa5CZi0myf2mgCtcKLBCAXpQa9gpHfkTm05sniHhCqxI-bjWbAFo8UgxTV0yEnw/exec",
+
+      // Ajuste conforme seu subdomínio final:
+      origem: "auto.hbusiness-group.com.br",
+    };
+
+    // ===== APPLY UI =====
+    document.getElementById("bizName").textContent = CONFIG.businessName;
+    document.getElementById("bizDesc").textContent = CONFIG.businessDesc;
+    document.getElementById("logo").textContent = CONFIG.logoText;
+
+    // ===== Helpers =====
+    const waLink = (text) => `https://wa.me/${CONFIG.phoneIntl}?text=${encodeURIComponent(text)}`;
+    const nowISO = () => new Date().toISOString();
+
+    function setSheetsStatus(state){
+      // state: "ok" | "bad" | "unset" | "checking"
+      const el = document.getElementById("syncStatus");
+      el.classList.remove("status-ok","status-bad");
+      if(state === "ok"){
+        el.textContent = "ok";
+        el.classList.add("status-ok");
+      } else if(state === "checking"){
+        el.textContent = "verificando…";
+        el.classList.add("status-bad");
+      } else if(state === "unset"){
+        el.textContent = "não configurado";
+        el.classList.add("status-bad");
+      } else {
+        el.textContent = "falhou";
+        el.classList.add("status-bad");
+      }
+    }
+
+    async function postToSheets(payload){
+      if(!CONFIG.sheetsWebhookUrl) return { skipped:true };
+
+      const res = await fetch(CONFIG.sheetsWebhookUrl, {
+        method: "POST",
+        headers: { "Content-Type":"application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json().catch(()=> ({}));
+      if(!res.ok || data.ok === false) throw new Error(data.error || "Erro no Sheets");
+      return data;
+    }
+
+    // ===== Pick service buttons =====
+    document.querySelectorAll("[data-pick]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const service = btn.getAttribute("data-pick");
+        document.getElementById("servico").value = service;
+        document.getElementById("nome").focus();
+      });
+    });
+
+    // ===== Copy WhatsApp base link =====
+    document.getElementById("btnCopyWpp").addEventListener("click", async () => {
+      const baseText = "Olá! Quero orçamento/agenda para lavagem/estética.";
+      const link = waLink(baseText);
+      const toast = document.getElementById("copyToast");
+      try{
+        await navigator.clipboard.writeText(link);
+        toast.textContent = "✅ Link copiado com sucesso.";
+      }catch{
+        toast.textContent = "Não consegui copiar automaticamente. Copie manualmente no prompt.";
+        prompt("Copie o link:", link);
+      }
+      setTimeout(()=> toast.textContent = "", 3500);
+    });
+
+    // ===== Test Sheets =====
+    document.getElementById("btnTestSheets").addEventListener("click", async (e) => {
+      e.preventDefault();
+      setSheetsStatus(CONFIG.sheetsWebhookUrl ? "checking" : "unset");
+
+      try{
+        const testPayload = {
+          dataHora: nowISO(),
+          nome: "Teste",
+          telefone: "",
+          servico: "Lavagem Completa",
+          veiculo: "—",
+          dataPreferida: "",
+          observacao: "Teste de integração",
+          origem: CONFIG.origem
+        };
+        await postToSheets(testPayload);
+        setSheetsStatus("ok");
+        alert("Sheets OK! Um lead de teste foi salvo.");
+      }catch(err){
+        setSheetsStatus("bad");
+        alert("Falhou no Sheets: " + err.message + "\n\nDica: confira se o Web App está como 'Qualquer pessoa' e se a aba se chama 'Leads'.");
+      }
+    });
+
+    // ===== Initial status check (soft) =====
+    (async () => {
+      if(!CONFIG.sheetsWebhookUrl){
+        setSheetsStatus("unset");
+        return;
+      }
+      // Faz um teste silencioso para mostrar status (sem alert)
+      try{
+        await postToSheets({
+          dataHora: nowISO(),
+          nome: "Ping",
+          telefone: "",
+          servico: "Ping",
+          veiculo: "",
+          dataPreferida: "",
+          observacao: "status_check",
+          origem: CONFIG.origem
+        });
+        setSheetsStatus("ok");
+      }catch{
+        setSheetsStatus("bad");
+      }
+    })();
+
+    // ===== Form submit =====
+    document.getElementById("leadForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const nome = document.getElementById("nome").value.trim();
+      const telefone = document.getElementById("telefone").value.trim();
+      const servico = document.getElementById("servico").value;
+      const veiculo = document.getElementById("veiculo").value.trim();
+      const dataPreferida = document.getElementById("dataPreferida").value;
+      const horaPreferida = document.getElementById("horaPreferida").value.trim();
+      const observacao = document.getElementById("observacao").value.trim();
+
+      const dataHoraFinal =
+        dataPreferida ? (horaPreferida ? `${dataPreferida} ${horaPreferida}` : dataPreferida) : (horaPreferida || "");
+
+      const textoWpp = [
+        `Olá! Meu nome é ${nome}.`,
+        telefone ? `Telefone: ${telefone}.` : null,
+        `Quero: ${servico}.`,
+        veiculo ? `Veículo: ${veiculo}.` : null,
+        dataPreferida ? `Data: ${dataPreferida}${horaPreferida ? " às " + horaPreferida : ""}.` : (horaPreferida ? `Horário: ${horaPreferida}.` : null),
+        observacao ? `Obs: ${observacao}` : null,
+        `Origem: ${CONFIG.origem}`
+      ].filter(Boolean).join("\n");
+
+      const payload = {
+        dataHora: nowISO(),
+        nome, telefone, servico, veiculo,
+        dataPreferida: dataHoraFinal,
+        observacao,
+        origem: CONFIG.origem
+      };
+
+      // 1) tenta salvar no Sheets (sem travar a venda)
+      try{
+        await postToSheets(payload);
+        setSheetsStatus("ok");
+      }catch{
+        setSheetsStatus("bad");
+      }
+
+      // 2) abre WhatsApp sempre
+      window.open(waLink(textoWpp), "_blank", "noopener,noreferrer");
+
+      document.getElementById("lastSend").textContent = "✅ Enviado agora";
+      setTimeout(()=> document.getElementById("lastSend").textContent = "—", 4000);
+    });
+  </script>
+</body>
+</html>
